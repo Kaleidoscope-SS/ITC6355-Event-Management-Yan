@@ -1,0 +1,26 @@
+@{
+    var isAuthed = User.Identity?.IsAuthenticated == true;
+}
+<ul class="navbar-nav align-items-lg-center">
+    @if (isAuthed)
+    {
+        <li class="nav-item nav-username">
+            <i class="bi bi-person-circle"></i>
+            <span>@User.Identity!.Name</span>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-link nav-link p-0">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+        </li>
+    }
+</ul>

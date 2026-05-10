@@ -1,0 +1,243 @@
+/* ----------------------------------------------------------
+   Event Management — minimal black / white / blue theme
+   ---------------------------------------------------------- */
+
+:root {
+    --em-bg:        #f7f9fc;
+    --em-surface:   #ffffff;
+    --em-text:      #0f172a;
+    --em-muted:     #64748b;
+    --em-border:    #e2e8f0;
+    --em-primary:   #2563eb;
+    --em-primary-hover: #1d4ed8;
+    --em-danger:    #dc2626;
+    --em-past:      #94a3b8;
+
+    /* Override Bootstrap primary so utility classes pick it up */
+    --bs-primary:        var(--em-primary);
+    --bs-primary-rgb:    37, 99, 235;
+    --bs-link-color:     var(--em-primary);
+    --bs-link-hover-color: var(--em-primary-hover);
+}
+
+html, body {
+    background-color: var(--em-bg);
+    color: var(--em-text);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+}
+
+main { min-height: calc(100vh - 140px); }
+
+/* --- Header / Navbar -------------------------------------- */
+
+.app-header {
+    background: var(--em-surface);
+    border-bottom: 1px solid var(--em-border);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--em-text) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand i { color: var(--em-primary); font-size: 1.3rem; }
+
+.navbar .nav-link {
+    color: var(--em-text) !important;
+    font-weight: 500;
+    padding: 6px 12px !important;
+    border-radius: 6px;
+}
+
+.navbar .nav-link:hover { background: var(--em-bg); color: var(--em-primary) !important; }
+
+.nav-username {
+    color: var(--em-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    font-size: 0.9rem;
+}
+
+/* --- Cards ------------------------------------------------- */
+
+.card {
+    background: var(--em-surface);
+    border: 1px solid var(--em-border);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.card-body { padding: 1.75rem; }
+
+.card-footer {
+    background: var(--em-surface);
+    border-top: 1px solid var(--em-border);
+    padding: 1rem 1.75rem;
+    border-radius: 0 0 10px 10px;
+}
+
+/* --- Tables ----------------------------------------------- */
+
+.table {
+    color: var(--em-text);
+    margin-bottom: 0;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--em-muted);
+    border-bottom: 1px solid var(--em-border);
+    padding: 12px 16px;
+    background: var(--em-bg);
+}
+
+.table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--em-border);
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+
+.table tbody tr:hover { background: var(--em-bg); }
+
+/* --- Forms ------------------------------------------------ */
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--em-text);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border: 1px solid var(--em-border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    background: var(--em-surface);
+}
+
+.form-control:focus {
+    border-color: var(--em-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-check-input:checked {
+    background-color: var(--em-primary);
+    border-color: var(--em-primary);
+}
+
+/* --- Buttons ---------------------------------------------- */
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 8px 16px;
+}
+
+.btn-sm { padding: 4px 10px; font-size: 0.85rem; }
+
+.btn-primary {
+    background-color: var(--em-primary);
+    border-color: var(--em-primary);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--em-primary-hover);
+    border-color: var(--em-primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--em-primary);
+    border-color: var(--em-border);
+    background: var(--em-surface);
+}
+
+.btn-outline-primary:hover {
+    background: var(--em-primary);
+    border-color: var(--em-primary);
+    color: #fff;
+}
+
+.btn-outline-danger {
+    color: var(--em-danger);
+    border-color: var(--em-border);
+    background: var(--em-surface);
+}
+
+.btn-outline-danger:hover {
+    background: var(--em-danger);
+    border-color: var(--em-danger);
+    color: #fff;
+}
+
+.btn-link {
+    color: var(--em-muted);
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+.btn-link:hover { color: var(--em-primary); }
+
+/* --- Badges & misc ---------------------------------------- */
+
+.badge-past {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--em-past);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+.text-prewrap { white-space: pre-wrap; word-break: break-word; }
+
+/* --- Alerts ----------------------------------------------- */
+
+.alert {
+    border-radius: 8px;
+    border: 1px solid var(--em-border);
+    padding: 12px 16px;
+}
+
+.alert-info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: var(--em-primary-hover);
+}
+
+.alert-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: var(--em-danger);
+    font-weight: 500;
+}
+
+/* --- Footer ----------------------------------------------- */
+
+.app-footer {
+    background: var(--em-surface);
+    border-top: 1px solid var(--em-border);
+    margin-top: 3rem;
+}
+
+/* --- Responsive ------------------------------------------- */
+
+@media (max-width: 768px) {
+    .card-body { padding: 1.25rem; }
+    .table thead { display: none; }
+    .table tbody td { display: block; padding: 6px 16px; }
+    .table tbody tr { display: block; padding: 12px 0; }
+}

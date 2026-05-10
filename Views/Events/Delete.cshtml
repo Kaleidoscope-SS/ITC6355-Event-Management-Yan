@@ -1,0 +1,34 @@
+@model Event
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="h4 mb-3 text-danger">Delete this event?</h1>
+                <p class="text-muted">This action cannot be undone.</p>
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-3 text-muted">Title</dt>
+                    <dd class="col-sm-9">@Model.Title</dd>
+
+                    <dt class="col-sm-3 text-muted">Date</dt>
+                    <dd class="col-sm-9">@Model.Date.ToString("yyyy-MM-dd") @Model.Time.ToString("HH:mm")</dd>
+
+                    <dt class="col-sm-3 text-muted">Location</dt>
+                    <dd class="col-sm-9">@Model.Location</dd>
+
+                    <dt class="col-sm-3 text-muted">Description</dt>
+                    <dd class="col-sm-9 text-prewrap">@Model.Description</dd>
+                </dl>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-link">Cancel</a>
+                    <button type="submit" class="btn btn-danger">Delete event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
